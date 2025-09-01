@@ -3,10 +3,7 @@ package com.payal.telecom.controller;
 import com.payal.telecom.model.Plan;
 import com.payal.telecom.service.PlanService;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -33,5 +30,10 @@ public class PlanController {
         }
         return ResponseEntity.ok(plan);
     }
+    @PostMapping
+    public Plan createPlan(@RequestBody Plan plan){
+        return planService.savePlan(plan);
+    }
 
 }
+

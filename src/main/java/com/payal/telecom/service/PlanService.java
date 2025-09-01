@@ -15,6 +15,9 @@ public class PlanService {
     public PlanService(PlanRepository planRepository){
         this.planRepository = planRepository;
     }
+    public Plan savePlan(Plan plan){
+        return planRepository.save(plan);
+    }
 
     @PostConstruct
     public void init(){
